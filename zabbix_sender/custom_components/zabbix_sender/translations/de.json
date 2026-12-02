@@ -1,0 +1,131 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zabbix-Ziel",
+        "description": "Wohin soll Home Assistant seine Werte schicken?",
+        "data": {
+          "host": "Zabbix-Server / Proxy",
+          "port": "Trapper-Port",
+          "zabbix_host": "Hostname in Zabbix",
+          "interval": "Sendeintervall"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder DNS-Name des Zabbix-Servers oder -Proxys, der die Werte empfängt.",
+          "port": "Zabbix-Trapper-Port, normalerweise 10051.",
+          "zabbix_host": "Genau der „Host name“ des Hosts in Zabbix, an dem die Trapper-Items hängen.",
+          "interval": "Wie oft (in Sekunden) alle ausgewählten Werte gesendet werden, z. B. 30, 60 oder 300."
+        }
+      },
+      "entities": {
+        "title": "Was soll gesendet werden?",
+        "description": "Entitätstypen und/oder einzelne Entitäten auswählen.",
+        "data": {
+          "domains": "Entitätstypen (Domains)",
+          "labels": "Nur Entitäten mit diesen Labels",
+          "skip_categorized": "Diagnose- und Konfigurations-Entitäten auslassen",
+          "skip_hidden": "Versteckte und deaktivierte Entitäten auslassen",
+          "only_state_class": "Sensoren: nur Messwerte (mit State Class)",
+          "only_changed": "Nur geänderte Werte senden",
+          "include_entities": "Zusätzliche einzelne Entitäten",
+          "exclude_entities": "Ausgeschlossene Entitäten",
+          "key_prefix": "Präfix für Item-Keys",
+          "convert_boolean": "on/off als 1/0 senden",
+          "send_discovery": "Low-Level-Discovery senden"
+        },
+        "data_description": {
+          "domains": "Alle Entitäten dieser Typen werden gesendet.",
+          "labels": "Wenn gesetzt, werden nur Entitäten (oder deren Geräte) mit einem dieser Labels gesendet. Tipp: ein Label „Zabbix“ anlegen.",
+          "skip_categorized": "Lässt Batterie, Signalstärke, Firmware und ähnliche Diagnose-/Konfigurations-Entitäten weg.",
+          "skip_hidden": "Lässt Entitäten weg, die in Home Assistant versteckt oder deaktiviert sind.",
+          "only_state_class": "Nur Sensoren mit State Class (measurement, total …), also die, die auch in der HA-Statistik auftauchen.",
+          "only_changed": "Unveränderte Werte werden höchstens einmal pro Stunde erneut gesendet.",
+          "include_entities": "Werden zusätzlich gesendet, egal welcher Typ.",
+          "exclude_entities": "Werden nie gesendet, auch wenn ihr Typ ausgewählt ist.",
+          "key_prefix": "Item-Keys sehen so aus: <präfix>[sensor.temperatur_wohnzimmer].",
+          "convert_boolean": "Sendet on/off, open/closed, home/not_home … als 1/0, damit Zabbix Graphen zeichnen kann.",
+          "send_discovery": "Sendet die Entitätsliste an <präfix>.discovery, damit Zabbix die Items automatisch anlegt."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Verbindung zum Zabbix-Server auf diesem Port.",
+      "zabbix_host_required": "Bitte den in Zabbix verwendeten Hostnamen eintragen."
+    },
+    "abort": {
+      "already_configured": "Dieses Zabbix-Ziel mit diesem Hostnamen ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Zabbix-Ziel",
+        "data": {
+          "host": "Zabbix-Server / Proxy",
+          "port": "Trapper-Port",
+          "zabbix_host": "Hostname in Zabbix",
+          "interval": "Sendeintervall"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder DNS-Name des Zabbix-Servers oder -Proxys, der die Werte empfängt.",
+          "port": "Zabbix-Trapper-Port, normalerweise 10051.",
+          "zabbix_host": "Genau der „Host name“ des Hosts in Zabbix, an dem die Trapper-Items hängen.",
+          "interval": "Wie oft (in Sekunden) alle ausgewählten Werte gesendet werden, z. B. 30, 60 oder 300."
+        }
+      },
+      "entities": {
+        "title": "Was soll gesendet werden?",
+        "description": "Entitätstypen und/oder einzelne Entitäten auswählen.",
+        "data": {
+          "domains": "Entitätstypen (Domains)",
+          "labels": "Nur Entitäten mit diesen Labels",
+          "skip_categorized": "Diagnose- und Konfigurations-Entitäten auslassen",
+          "skip_hidden": "Versteckte und deaktivierte Entitäten auslassen",
+          "only_state_class": "Sensoren: nur Messwerte (mit State Class)",
+          "only_changed": "Nur geänderte Werte senden",
+          "include_entities": "Zusätzliche einzelne Entitäten",
+          "exclude_entities": "Ausgeschlossene Entitäten",
+          "key_prefix": "Präfix für Item-Keys",
+          "convert_boolean": "on/off als 1/0 senden",
+          "send_discovery": "Low-Level-Discovery senden"
+        },
+        "data_description": {
+          "domains": "Alle Entitäten dieser Typen werden gesendet.",
+          "labels": "Wenn gesetzt, werden nur Entitäten (oder deren Geräte) mit einem dieser Labels gesendet. Tipp: ein Label „Zabbix“ anlegen.",
+          "skip_categorized": "Lässt Batterie, Signalstärke, Firmware und ähnliche Diagnose-/Konfigurations-Entitäten weg.",
+          "skip_hidden": "Lässt Entitäten weg, die in Home Assistant versteckt oder deaktiviert sind.",
+          "only_state_class": "Nur Sensoren mit State Class (measurement, total …), also die, die auch in der HA-Statistik auftauchen.",
+          "only_changed": "Unveränderte Werte werden höchstens einmal pro Stunde erneut gesendet.",
+          "include_entities": "Werden zusätzlich gesendet, egal welcher Typ.",
+          "exclude_entities": "Werden nie gesendet, auch wenn ihr Typ ausgewählt ist.",
+          "key_prefix": "Item-Keys sehen so aus: <präfix>[sensor.temperatur_wohnzimmer].",
+          "convert_boolean": "Sendet on/off, open/closed, home/not_home … als 1/0, damit Zabbix Graphen zeichnen kann.",
+          "send_discovery": "Sendet die Entitätsliste an <präfix>.discovery, damit Zabbix die Items automatisch anlegt."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Verbindung zum Zabbix-Server auf diesem Port.",
+      "zabbix_host_required": "Bitte den in Zabbix verwendeten Hostnamen eintragen."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "processed": {
+        "name": "Verarbeitete Werte"
+      },
+      "failed": {
+        "name": "Abgelehnte Werte"
+      },
+      "last_success": {
+        "name": "Letzter erfolgreicher Versand"
+      }
+    }
+  },
+  "services": {
+    "send_now": {
+      "name": "Jetzt senden",
+      "description": "Sendet sofort alle ausgewählten Werte an Zabbix."
+    }
+  }
+}

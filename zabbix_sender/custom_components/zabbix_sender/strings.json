@@ -1,0 +1,131 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zabbix target",
+        "description": "Where should Home Assistant send its values?",
+        "data": {
+          "host": "Zabbix server / proxy",
+          "port": "Trapper port",
+          "zabbix_host": "Host name in Zabbix",
+          "interval": "Send interval"
+        },
+        "data_description": {
+          "host": "IP address or DNS name of the Zabbix server or proxy that receives the values.",
+          "port": "Zabbix trapper port, usually 10051.",
+          "zabbix_host": "Exactly the 'Host name' of the host in Zabbix that owns the trapper items.",
+          "interval": "How often (in seconds) all selected values are sent, e.g. 30, 60 or 300."
+        }
+      },
+      "entities": {
+        "title": "What should be sent?",
+        "description": "Select entity types and/or single entities.",
+        "data": {
+          "domains": "Entity types (domains)",
+          "labels": "Only entities with these labels",
+          "skip_categorized": "Skip diagnostic and configuration entities",
+          "skip_hidden": "Skip hidden and disabled entities",
+          "only_state_class": "Sensors: only measurements (with state class)",
+          "only_changed": "Send only changed values",
+          "include_entities": "Additional single entities",
+          "exclude_entities": "Excluded entities",
+          "key_prefix": "Item key prefix",
+          "convert_boolean": "Convert on/off to 1/0",
+          "send_discovery": "Send low-level discovery"
+        },
+        "data_description": {
+          "domains": "All entities of these types are sent.",
+          "labels": "If set, only entities (or their devices) with one of these labels are sent. Tip: create a label 'Zabbix'.",
+          "skip_categorized": "Skips battery, signal strength, firmware and similar diagnostic/config entities.",
+          "skip_hidden": "Skips entities that are hidden or disabled in Home Assistant.",
+          "only_state_class": "Only sensors with a state class (measurement, total, ...) - the ones that also appear in HA statistics.",
+          "only_changed": "Unchanged values are sent again at most once per hour.",
+          "include_entities": "Sent in addition, regardless of their type.",
+          "exclude_entities": "Never sent, even if their type is selected.",
+          "key_prefix": "Item keys look like <prefix>[sensor.living_room_temperature].",
+          "convert_boolean": "Sends on/off, open/closed, home/not_home ... as 1/0 so Zabbix can graph them.",
+          "send_discovery": "Sends the entity list to <prefix>.discovery so Zabbix can create the items automatically."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the Zabbix server on this port.",
+      "zabbix_host_required": "Please enter the host name used in Zabbix."
+    },
+    "abort": {
+      "already_configured": "This Zabbix target with this host name is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Zabbix target",
+        "data": {
+          "host": "Zabbix server / proxy",
+          "port": "Trapper port",
+          "zabbix_host": "Host name in Zabbix",
+          "interval": "Send interval"
+        },
+        "data_description": {
+          "host": "IP address or DNS name of the Zabbix server or proxy that receives the values.",
+          "port": "Zabbix trapper port, usually 10051.",
+          "zabbix_host": "Exactly the 'Host name' of the host in Zabbix that owns the trapper items.",
+          "interval": "How often (in seconds) all selected values are sent, e.g. 30, 60 or 300."
+        }
+      },
+      "entities": {
+        "title": "What should be sent?",
+        "description": "Select entity types and/or single entities.",
+        "data": {
+          "domains": "Entity types (domains)",
+          "labels": "Only entities with these labels",
+          "skip_categorized": "Skip diagnostic and configuration entities",
+          "skip_hidden": "Skip hidden and disabled entities",
+          "only_state_class": "Sensors: only measurements (with state class)",
+          "only_changed": "Send only changed values",
+          "include_entities": "Additional single entities",
+          "exclude_entities": "Excluded entities",
+          "key_prefix": "Item key prefix",
+          "convert_boolean": "Convert on/off to 1/0",
+          "send_discovery": "Send low-level discovery"
+        },
+        "data_description": {
+          "domains": "All entities of these types are sent.",
+          "labels": "If set, only entities (or their devices) with one of these labels are sent. Tip: create a label 'Zabbix'.",
+          "skip_categorized": "Skips battery, signal strength, firmware and similar diagnostic/config entities.",
+          "skip_hidden": "Skips entities that are hidden or disabled in Home Assistant.",
+          "only_state_class": "Only sensors with a state class (measurement, total, ...) - the ones that also appear in HA statistics.",
+          "only_changed": "Unchanged values are sent again at most once per hour.",
+          "include_entities": "Sent in addition, regardless of their type.",
+          "exclude_entities": "Never sent, even if their type is selected.",
+          "key_prefix": "Item keys look like <prefix>[sensor.living_room_temperature].",
+          "convert_boolean": "Sends on/off, open/closed, home/not_home ... as 1/0 so Zabbix can graph them.",
+          "send_discovery": "Sends the entity list to <prefix>.discovery so Zabbix can create the items automatically."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the Zabbix server on this port.",
+      "zabbix_host_required": "Please enter the host name used in Zabbix."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "processed": {
+        "name": "Values processed"
+      },
+      "failed": {
+        "name": "Values failed"
+      },
+      "last_success": {
+        "name": "Last successful send"
+      }
+    }
+  },
+  "services": {
+    "send_now": {
+      "name": "Send now",
+      "description": "Immediately sends all selected values to Zabbix."
+    }
+  }
+}

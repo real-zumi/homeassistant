@@ -1,0 +1,61 @@
+zabbix_export:
+  version: '7.0'
+  template_groups:
+    - uuid: c7ae162356c94bb08d409ad97d1a0324
+      name: Templates/Applications
+  templates:
+    - uuid: e4ff4c690ef349828ad8ca1a69e8d6d8
+      template: 'Home Assistant by Zabbix Sender'
+      name: 'Home Assistant by Zabbix Sender'
+      description: |
+        Empfängt Werte der Home-Assistant-Integration "Zabbix Sender" (Trapper).
+        Die Integration sendet die Entitätsliste an homeassistant.discovery,
+        daraus entstehen Items mit dem Key homeassistant[<entity_id>].
+        Nur Zahlenwerte ({#TYPE} = numeric) werden automatisch angelegt.
+        Voraussetzung: Item-Key-Präfix in der Integration = homeassistant.
+      groups:
+        - name: Templates/Applications
+      tags:
+        - tag: class
+          value: software
+        - tag: target
+          value: homeassistant
+      macros:
+        - macro: '{$HA.ALLOWED_HOSTS}'
+          value: '172.16.1.12'
+          description: 'IP-Adressen von Home Assistant, die an die Trapper-Items senden dürfen (kommagetrennt).'
+      discovery_rules:
+        - uuid: bd8e37954d5746a9a3aaa2c6655c6192
+          name: 'Home Assistant: Entitäten'
+          type: TRAP
+          key: homeassistant.discovery
+          delay: '0'
+          allowed_hosts: '{$HA.ALLOWED_HOSTS}'
+          lifetime: 1d
+          description: 'Wird von der Integration beim Start, bei Änderungen und spätestens stündlich gesendet.'
+          filter:
+            conditions:
+              - macro: '{#TYPE}'
+                value: ^numeric$
+                formulaid: A
+          item_prototypes:
+            - uuid: d9f2825071314bb4a1b00cca2e29f3fa
+              name: '{#NAME}'
+              type: TRAP
+              key: 'homeassistant[{#ENTITY_ID}]'
+              delay: '0'
+              allowed_hosts: '{$HA.ALLOWED_HOSTS}'
+              history: 31d
+              trends: 365d
+              value_type: FLOAT
+              units: '{#UNIT}'
+              preprocessing:
+                - type: DISCARD_UNCHANGED_HEARTBEAT
+                  parameters:
+                    - 1h
+              description: 'Home-Assistant-Entität {#ENTITY_ID}'
+              tags:
+                - tag: component
+                  value: '{#DOMAIN}'
+                - tag: entity
+                  value: '{#ENTITY_ID}'

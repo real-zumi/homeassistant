@@ -1,0 +1,12 @@
+{
+  "domain": "zabbix_sender",
+  "name": "Zabbix Sender",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/OWNER/ha-zabbix-sender",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/OWNER/ha-zabbix-sender/issues",
+  "requirements": [],
+  "version": "1.2.0"
+}
